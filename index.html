@@ -346,7 +346,8 @@
         <div class="gtile" style="--c:var(--maya)"><span class="gi">🌫️</span><div class="gb"><div class="gk">Air quality · CDMX</div><div class="gv" id="tkAqi"><span class="aqi-dot" style="background:#7ddf8e"></span>—</div></div></div>
         <div class="gtile" style="--c:var(--mom)"><span class="gi">💶</span><div class="gb"><div class="gk">Euro</div><div class="gv" id="tkEur">— <small>MXN</small></div></div></div>
         <div class="gtile" style="--c:var(--matteo)"><span class="gi">💵</span><div class="gb"><div class="gk">US Dollar</div><div class="gv" id="tkUsd">— <small>MXN</small></div></div></div>
-        <div class="gtile span2" style="--c:var(--dad)"><span class="gi" id="tkMoonIco">🌖</span><div class="gb"><div class="gk">Moon phase</div><div class="gv" id="tkMoon">—</div></div></div>
+        <div class="gtile" style="--c:var(--dad)"><span class="gi" id="tkMoonIco">🌖</span><div class="gb"><div class="gk">Moon phase</div><div class="gv" id="tkMoon">—</div></div></div>
+        <div class="gtile" style="--c:var(--max)"><span class="gi">☀️</span><div class="gb"><div class="gk">Solar today</div><div class="gv" id="tkSolar">— <small>kWh made</small></div><div class="gv" id="tkUsed">— <small>kWh used</small></div></div></div>
       </div>
     </div>
 
@@ -380,6 +381,10 @@ var CONFIG = {
       { text:'Y43480 — CUN to TLC', when:'Sat, Jan 9 · 12:21 EST', icon:'🛫' }
     ]
   },
+
+  // SOLAR — URL of the egauge-solar Cloudflare Worker (see solar-worker.js).
+  // Leave '' and the tile just shows "— kWh".
+  solarUrl: 'https://egauge-solar.blankenstein-info.workers.dev/',
 
   finnhub: 'd89hdl1r01qspkc702c0d89hdl1r01qspkc702cg', 
   stocks: [
@@ -691,6 +696,21 @@ async function loadFx(){
     
     if(e) e.innerHTML='<b>' + eur.toFixed(2) + '</b> <small>MXN</small>';
     if(u) u.innerHTML='<b>' + usd.toFixed(2) + '</b> <small>MXN</small>';
+  }catch(e){}
+}
+
+/* ---------- ticker: solar production today ----------
+   eGauge (Loma de las Flores 20) -> Cloudflare Worker -> {kwh, usedKwh}. The meter
+   sends no CORS header, so the Worker does the fetch and the midnight math. */
+async function loadSolar(){
+  var el=document.getElementById('tkSolar'),used=document.getElementById('tkUsed');
+  if(!el||!CONFIG.solarUrl)return;
+  try{
+    var r=await fetch(CONFIG.solarUrl,{cache:'no-store'});if(!r.ok)throw 0;
+    var d=await r.json();
+    if(typeof d.kwh!=='number')throw 0;
+    el.innerHTML='<b>' + d.kwh.toFixed(1) + '</b> <small>kWh made</small>';
+    if(used && typeof d.usedKwh==='number') used.innerHTML='<b>' + d.usedKwh.toFixed(1) + '</b> <small>kWh used</small>';
   }catch(e){}
 }
 
@@ -1159,6 +1179,7 @@ safe(function(){ loadStock(); setInterval(loadStock,300000); });
 safe(function(){ loadSunAqi(); setInterval(loadSunAqi,1800000); });
 safe(function(){ loadFx(); setInterval(loadFx,3600000); });
 safe(function(){ moonPhase(); setInterval(moonPhase,3600000); });
+safe(function(){ loadSolar(); setInterval(loadSolar,300000); });
 safe(function(){ loadTrip(); setInterval(loadTrip,1800000); });
 
 safe(function(){ renderBirthdays(); setInterval(renderBirthdays,3600000); });
