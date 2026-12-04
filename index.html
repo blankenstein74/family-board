@@ -246,6 +246,9 @@
   .gtile .gv{font-family:var(--display);font-weight:700;font-size:clamp(.85rem,1.4vw,1.5rem);font-variant-numeric:tabular-nums;margin-top:3px;word-wrap:break-word}
   .gtile .gv b{font-weight:800}
   .gtile .gv small{color:var(--muted);font-weight:500;font-size:.6em}
+  /* solar tile: made = green, used = red (same shades as the stock up/down) */
+  .gtile .gv-made, .gtile .gv-made small{color:#7ddf8e}
+  .gtile .gv-used, .gtile .gv-used small{color:#ff7a7a}
   .aqi-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
   
   @media (max-width:0px){
@@ -349,7 +352,7 @@
         <div class="gtile" style="--c:var(--mom)"><span class="gi">💶</span><div class="gb"><div class="gk">Euro</div><div class="gv" id="tkEur">— <small>MXN</small></div></div></div>
         <div class="gtile" style="--c:var(--matteo)"><span class="gi">💵</span><div class="gb"><div class="gk">US Dollar</div><div class="gv" id="tkUsd">— <small>MXN</small></div></div></div>
         <div class="gtile" style="--c:var(--dad)"><span class="gi" id="tkMoonIco">🌖</span><div class="gb"><div class="gk">Moon phase</div><div class="gv" id="tkMoon">—</div></div></div>
-        <div class="gtile" style="--c:var(--max)"><span class="gi">☀️</span><div class="gb"><div class="gk">Solar today</div><div class="gv" id="tkSolar">— <small>kWh made</small></div><div class="gv" id="tkUsed">— <small>kWh used</small></div></div></div>
+        <div class="gtile" style="--c:var(--max)"><span class="gi">☀️</span><div class="gb"><div class="gk">Solar today</div><div class="gv gv-made" id="tkSolar">— <small>kWh made</small></div><div class="gv gv-used" id="tkUsed">— <small>kWh used</small></div></div></div>
       </div>
     </div>
 
